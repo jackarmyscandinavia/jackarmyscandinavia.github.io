@@ -127,10 +127,6 @@ export default function ConditionsPage() {
           </Link>
           .
         </p>
-        <p>
-          Europa-Kommisjonens klageportal kan også brukes hvis du ønsker å inngi en klage. Det er særlig relevant, hvis
-          du er forbruker bosatt i et annet EU-land. Klagen inngis her: http://ec.europa.eu/odr.
-        </p>
       </article>
     </Layout>
   );
