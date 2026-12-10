@@ -24,11 +24,11 @@ const Post = ({ title, coverImage, date, author, content, ogImageUrl, embeddedYo
         <title>{`Jack Army Scandinavia | ${title}`}</title>
         <meta property="og:image" content={ogImageUrl} />
       </Head>
-      <h2 className={style.title}>{title}</h2>
+      <h1 className={style.title}>{title}</h1>
       <div className={style.meta}>
         {formatDate(date)}, {author.name}
       </div>
-      <img className={style.image} title={title} src={coverImage} alt={title} sizes="(max-width: 40rem) 40rem, 64rem" />
+      <img className={style.image} src={coverImage} alt="" sizes="(max-width: 40rem) 40rem, 64rem" />
       <div className={cn(style.content, markdownStyles.markdown)} dangerouslySetInnerHTML={{ __html: content }} />
       {embeddedYouTube && (
         <iframe

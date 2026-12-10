@@ -1,4 +1,8 @@
 .membership {
+  article h2 {
+    font-size: 1.25rem;
+  }
+
   article:after {
     clear: both;
     content: '';

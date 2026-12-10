@@ -19,7 +19,7 @@ export default function StatutesPage() {
         <meta property="og:type" content={'website'} />
       </Head>
       <article>
-        <h2>Vedtekter</h2>
+        <h1>Vedtekter</h1>
         <Image
           className={style.logo}
           src="/images/Supporter-Flags-Jack-Army-Scandinavia.jpg"
@@ -28,20 +28,20 @@ export default function StatutesPage() {
           height={144}
           sizes="200px"
         />
-        <h3>&sect;1 Foreningens navn</h3>
+        <h2>&sect;1 Foreningens navn</h2>
         <p>
           Foreningens navn er Jack Army Scandinavia og ble stiftet 6.april 2014. Foreningen har tilholdssted i Norge,
           med 0301 Oslo som kontorkommune.
         </p>
-        <h3>&sect;2 Formål</h3>
+        <h2>&sect;2 Formål</h2>
         <p>
           Supporterklubbens formål er å samle det skandinaviske miljøet med supportere av Swansea City, å støtte Swansea
           City Association Football Club i medgang og motgang, samt å fremme interessen for og kunnskapen om Swansea
           City i Norge, Sverige og Danmark.
         </p>
-        <h3>&sect;3 Juridisk person</h3>
+        <h2>&sect;3 Juridisk person</h2>
         <p>Klubben er selveiende og en frittstående juridisk person med upersonlig og begrenset ansvar for gjeld.</p>
-        <h3>&sect;4 Medlemmer</h3>
+        <h2>&sect;4 Medlemmer</h2>
         <p>
           Alle supportere av Swansea City Association Football Club kan tas opp som medlemmer. Innmelding skjer gjennom
           klubbens nettside eller ved e-post til klubbens økonomiansvarlig, og er gyldig fra det øyeblikket innmeldingen
@@ -58,29 +58,29 @@ export default function StatutesPage() {
           vold/bråk eller hatefulle ytringer mot andre supportere/spillere. Eksklusjon av et medlem besluttes av styret,
           men kan ankes til årsmøtet.
         </p>
-        <h3>&sect;4.1 Passivt medlemskap</h3>
+        <h2>&sect;4.1 Passivt medlemskap</h2>
         <p>
           Medlemmer som ikke betaler medlemskontingent regnes som passive medlemmer. Disse har ikke stemmerett ved
           årsmøtet og får ikke delta på f.eks. supportercupen. Det kan også forekomme andre tilbud som er forbeholdt
           betalende medlemmer.
         </p>
         <p>Passive medlemmer får den samme kommunikasjonen og informasjonsdelingen som aktive medlemmer.</p>
-        <h3>&sect;5 Stemmerett og valgbarhet</h3>
+        <h2>&sect;5 Stemmerett og valgbarhet</h2>
         <p>Ethvert betalende medlem som har fylt minst 15 år har stemmerett og er valgbar til tillitsverv i klubben.</p>
-        <h3>&sect;6 Kontingent</h3>
+        <h2>&sect;6 Kontingent</h2>
         <p>Kontingentene for medlemskap fastsettes av årsmøtet og betales forskuddsvis.</p>
         <p>
           Medlemmer som skylder kontingent for inneværende sesong, har ikke stemmerett eller andre rettigheter.
           Medlemmer som skylder kontingent regnes som passive medlemmer (se &sect;4.1)
         </p>
-        <h3>&sect;7 Tillitsvalgtes godtgjørelse</h3>
+        <h2>&sect;7 Tillitsvalgtes godtgjørelse</h2>
         <p>Tillitsvalgte skal ikke motta honorar for sine verv.</p>
-        <h3>&sect;8 Regnskap</h3>
+        <h2>&sect;8 Regnskap</h2>
         <p>
           Regnskapsåret regnes fra 1. juli til og med 30. juni. Styret har ansvar for at supporterklubben fører regnskap
           med de midler den forvalter. Regnskapet offentliggjøres på klubbens hjemmesider.
         </p>
-        <h3>&sect;9 Årsmøte</h3>
+        <h2>&sect;9 Årsmøte</h2>
         <p>Årsmøtet er klubbens høyeste myndighet og avholdes hvert år i mai/juni måned.</p>
         <p>
           Årsmøtet innkalles av styret med minst 30 dagers varsel direkte til medlemmene. Forslag som skal behandles på
@@ -100,10 +100,10 @@ export default function StatutesPage() {
           Andre saker kan behandles og avgjøres når minst 2/3 av de fremmøtte krever det. Slik beslutning kan kun tas i
           forbindelse med godkjenning av sakslisten.
         </p>
-        <h3>&sect;10 Ledelse av årsmøtet</h3>
+        <h2>&sect;10 Ledelse av årsmøtet</h2>
         <p>Årsmøtet ledes av valgt dirigent. Dirigenten behøver ikke å være medlem av klubben.</p>
 
-        <h3>&sect;11 Stemmegivning på årsmøtet</h3>
+        <h2>&sect;11 Stemmegivning på årsmøtet</h2>
         <p>
           Med mindre annet er bestemt skal et vedtak for å være gyldig være truffet med alminnelig flertall av de
           avgitte stemmene. Blanke stemmer skal anses som ikke avgitt.
@@ -127,13 +127,13 @@ export default function StatutesPage() {
           bundet omvalg mellom de øvrige kandidatene, og etter denne avstemmingen anses de valgt som har fått flest
           stemmer. Er det ved omvalg stemmelikhet, avgjøres valget ved loddtrekning.
         </p>
-        <h3>&sect;13 Valgkomite</h3>
+        <h2>&sect;13 Valgkomite</h2>
         <p>
           Årsmøtet velger en valgkomité bestående av 2 medlemmer for 1 år av gangen. Innstilling på medlemmer til
           valgkomiteen fremmes av styret. Valgkomiteens oppgave er å motta og behandle eller selv å komme med forslag
           til styremedlemmer.
         </p>
-        <h3>&sect;14 Årsmøtets oppgaver</h3>
+        <h2>&sect;14 Årsmøtets oppgaver</h2>
         <p>Årsmøtet skal:</p>
         <ol>
           <li>Behandle årsmelding</li>
@@ -143,14 +143,14 @@ export default function StatutesPage() {
           <li>Vedta budsjett</li>
           <li>Utnevne styre (jf &sect;16), revisor og valgkomite (jf &sect;13).</li>
         </ol>
-        <h3>&sect;15 Ekstraordinært årsmøte</h3>
+        <h2>&sect;15 Ekstraordinært årsmøte</h2>
         <p>
           Ekstraordinært årsmøte holdes når styret bestemmer det, eller minst en tredjedel av de stemmeberettigede
           medlemmene krever det.
         </p>
         <p>Det innkalles på samme måte som for ordinære årsmøter, med minst 14 dagers varsel.</p>
         <p>Ekstraordinært årsmøte kan bare behandle og ta avgjørelse i de sakene som er kunngjort i innkallingen.</p>
-        <h3>&sect;16 Styret</h3>
+        <h2>&sect;16 Styret</h2>
         <p>
           Klubben ledes av et styre på minimum 3 og maksimum 5 medlemmer som velges på årsmøtet. Hvert av de
           skandinaviske landene Norge, Sverige og Danmark har en kvoteplass hver i styret. Styrets sammensetning er
@@ -175,12 +175,12 @@ export default function StatutesPage() {
           Styret er vedtaksført når et flertall av styrets medlemmer er til stede. Vedtak fattes med flertall av de
           avgitte stemmene. Ved stemmelikhet teller møtelederens stemme dobbelt.
         </p>
-        <h3>&sect;17 Vedtektsendring</h3>
+        <h2>&sect;17 Vedtektsendring</h2>
         <p>
           Endringer i disse vedtekter kan kun foretas på ordinært eller ekstraordinært årsmøte etter å ha vært på
           sakslisten. Dette krever 2/3 flertall av de avgitte stemmene.
         </p>
-        <h3>&sect;18 Oppløsning</h3>
+        <h2>&sect;18 Oppløsning</h2>
         <p>Denne bestemmelsen kan ikke endres.</p>
         <p>
           Oppløsning av Jack Army Scandinavia kan bare behandles på ordinært årsmøte. Blir oppløsning vedtatt med minst

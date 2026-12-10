@@ -11,7 +11,7 @@ export default function AboutPage() {
         <title>{`Jack Army Scandinavia | Om Oss`}</title>
       </Head>
       <article className={style.about}>
-        <h2>Om Jack Army Scandinavia</h2>
+        <h1>Om Jack Army Scandinavia</h1>
         <p>
           Jack Army Scandinavia er en norsk/svensk/dansk supporterklubb for Swansea City AFC. Klubben skal være samlende
           for det skandinaviske miljøet med Swanseasupportere, skal støtte Swansea City Association Football Club i

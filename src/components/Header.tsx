@@ -31,8 +31,8 @@ const Header = ({ className, isMenuOpen, menuId, menuButtonRef, onMenuIconClick 
               sizes={'(min-width: 40rem) 128px, 80px'}
             />
           </div>
-          <h1 className={style.title}>{`${clubdetails.name}`}</h1>
-          <h2 className={style.subtitle}>Official Swansea City Supporters Club</h2>
+          <span className={style.title}>{`${clubdetails.name}`}</span>
+          <span className={style.subtitle}>Official Swansea City Supporters Club</span>
         </Link>
         <a
           className={cn('button', style.joinButton)}

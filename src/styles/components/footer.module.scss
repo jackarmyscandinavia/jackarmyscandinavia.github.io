@@ -18,6 +18,7 @@
     align-items: flex-start;
     justify-content: flex-start;
     margin: 0.5rem 2rem;
+    font-style: normal;
 
     @media screen and (min-width: constants.$mobileMaxWidth) {
       margin: 0.5rem 1rem;

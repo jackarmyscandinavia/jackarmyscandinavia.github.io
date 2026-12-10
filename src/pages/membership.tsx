@@ -25,7 +25,7 @@ export default function MembershipPage() {
         <meta property="og:type" content={'website'} />
       </Head>
       <article>
-        <h2>Medlemskap</h2>
+        <h1>Medlemskap</h1>
         <Image
           className={style.logo}
           src="/images/Jack-Army-Scandinavia-Black.png"
@@ -48,7 +48,7 @@ export default function MembershipPage() {
         </p>
 
         <p>Vi har pr. i dag to typer medlemskap:</p>
-        <h5>Aktivt medlemskap</h5>
+        <h2>Aktivt medlemskap</h2>
         <p>
           Som aktivt medlem får du tilgang til alle våre fordeler, inkludert stemmerett ved årsmøtet, mulighet til å
           delta i supportercupen og ikke minst å bidra til vår videre drift (som utgifter til nettside, e-post,
@@ -56,13 +56,13 @@ export default function MembershipPage() {
           Swansea City og gjennom Supporterunionen, som kun gjelder aktivt medlemskap
         </p>
         <p>Prisen for aktivt medlemskap er pr. i dag 100 norske kroner pr. sesong.</p>
-        <h5>Passivt medlemskap</h5>
+        <h2>Passivt medlemskap</h2>
         <p>
           Som passivt medlem betaler man ikke medlemskontingent, men får kun tilgang til vårt nyhetsbrev og våre
           digitale kommunikasjonsplattformer. Man har ikke stemmerett ved årsmøtet og kan heller ikke delta i
           supportercupen.
         </p>
-        <h5>Innmelding</h5>
+        <h2>Innmelding</h2>
         <p>
           For å bli medlem, klikk knappen nedenfor (ekstern lenke åpnes) og fyll ut din informasjon. Oppgradering fra
           passivt til aktivt medlemskap skjer gjennom å betale via lenke i mottatt e-post.
