@@ -1,4 +1,4 @@
-import Image from 'next-image-export-optimizer';
+import Image from 'next/image';
 import Link from 'next/link';
 import cn from 'classnames';
 

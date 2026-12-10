@@ -2,15 +2,17 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build && next-image-export-optimizer",
+    "build": "next build",
+    "start": "next start",
     "prettier": "prettier --write .",
-    "validate": "eslint . && tsc --noEmit"
+    "format:check": "prettier --check .",
+    "validate": "eslint .",
+    "typecheck": "next typegen && tsc --noEmit"
   },
   "dependencies": {
     "classnames": "^2.5.1",
     "date-fns": "^4.4.0",
     "next": "^16.5.1",
-    "next-image-export-optimizer": "^1.21.2",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

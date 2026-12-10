@@ -1,6 +1,6 @@
 import Head from 'next/head';
 import Link from 'next/link';
-import Image from 'next-image-export-optimizer';
+import Image from 'next/image';
 
 import Layout from 'src/components/DefaultLayout';
 import style from 'src/styles/pages/membership.module.scss';

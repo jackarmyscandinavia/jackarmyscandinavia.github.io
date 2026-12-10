@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import Image from 'next-image-export-optimizer';
+import Image from 'next/image';
 import cn from 'classnames';
 
 import type Author from 'src/interfaces/author';
