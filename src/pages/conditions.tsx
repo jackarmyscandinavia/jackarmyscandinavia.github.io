@@ -122,14 +122,10 @@ export default function ConditionsPage() {
           Klager rettes til selger innen rimelig tid, jf. punkt 9 og 10. Partene skal forsøke å løse eventuelle tvister
           i minnelighet. Dersom dette ikke lykkes, kan kjøperen ta kontakt med Forbrukertilsynet for mekling.
           Forbrukertilsynet er tilgjengelig på telefon 23 400 600 eller{' '}
-          <Link href={'www.forbrukertilsynet.no'} target="_blank">
+          <Link href={'https://www.forbrukertilsynet.no/'} target="_blank">
             www.forbrukertilsynet.no
           </Link>
           .
-        </p>
-        <p>
-          Europa-Kommisjonens klageportal kan også brukes hvis du ønsker å inngi en klage. Det er særlig relevant, hvis
-          du er forbruker bosatt i et annet EU-land. Klagen inngis her: http://ec.europa.eu/odr.
         </p>
       </article>
     </Layout>

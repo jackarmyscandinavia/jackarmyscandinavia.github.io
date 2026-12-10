@@ -1,7 +1,20 @@
+@use 'src/styles/abstracts/_constants' as constants;
+
 .about {
   .jackflagimg {
-    float: right;
-    width: min-content;
+    max-width: 300px;
+    margin: 1.5rem auto;
     text-align: center;
+
+    img {
+      width: 100%;
+      height: auto;
+    }
+
+    // Only float beside the text when there is room for both.
+    @media screen and (min-width: constants.$mobileMaxWidth) {
+      float: right;
+      margin: 0 0 1rem 1.5rem;
+    }
   }
 }

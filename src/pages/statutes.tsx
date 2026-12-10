@@ -127,13 +127,13 @@ export default function StatutesPage() {
           bundet omvalg mellom de øvrige kandidatene, og etter denne avstemmingen anses de valgt som har fått flest
           stemmer. Er det ved omvalg stemmelikhet, avgjøres valget ved loddtrekning.
         </p>
-        <h2>&sect;13 Valgkomite</h2>
+        <h2>&sect;12 Valgkomite</h2>
         <p>
           Årsmøtet velger en valgkomité bestående av 2 medlemmer for 1 år av gangen. Innstilling på medlemmer til
           valgkomiteen fremmes av styret. Valgkomiteens oppgave er å motta og behandle eller selv å komme med forslag
           til styremedlemmer.
         </p>
-        <h2>&sect;14 Årsmøtets oppgaver</h2>
+        <h2>&sect;13 Årsmøtets oppgaver</h2>
         <p>Årsmøtet skal:</p>
         <ol>
           <li>Behandle årsmelding</li>
@@ -141,16 +141,16 @@ export default function StatutesPage() {
           <li>Behandle innkomne forslag</li>
           <li>Fastsette kontingent</li>
           <li>Vedta budsjett</li>
-          <li>Utnevne styre (jf &sect;16), revisor og valgkomite (jf &sect;13).</li>
+          <li>Utnevne styre (jf &sect;15), revisor og valgkomite (jf &sect;12).</li>
         </ol>
-        <h2>&sect;15 Ekstraordinært årsmøte</h2>
+        <h2>&sect;14 Ekstraordinært årsmøte</h2>
         <p>
           Ekstraordinært årsmøte holdes når styret bestemmer det, eller minst en tredjedel av de stemmeberettigede
           medlemmene krever det.
         </p>
         <p>Det innkalles på samme måte som for ordinære årsmøter, med minst 14 dagers varsel.</p>
         <p>Ekstraordinært årsmøte kan bare behandle og ta avgjørelse i de sakene som er kunngjort i innkallingen.</p>
-        <h2>&sect;16 Styret</h2>
+        <h2>&sect;15 Styret</h2>
         <p>
           Klubben ledes av et styre på minimum 3 og maksimum 5 medlemmer som velges på årsmøtet. Hvert av de
           skandinaviske landene Norge, Sverige og Danmark har en kvoteplass hver i styret. Styrets sammensetning er
@@ -168,19 +168,19 @@ export default function StatutesPage() {
             Administrere og føre nødvendig kontroll med klubbens økonomi i henhold til de til enhver tid gjeldende
             instrukser og bestemmelser.
           </li>
-          <li>Representere Jack Army Norway utad.</li>
+          <li>Representere Jack Army Scandinavia utad.</li>
         </ol>
         <p>Styret skal holde møte når lederen eller et flertall av styremedlemmene forlanger det.</p>
         <p>
           Styret er vedtaksført når et flertall av styrets medlemmer er til stede. Vedtak fattes med flertall av de
           avgitte stemmene. Ved stemmelikhet teller møtelederens stemme dobbelt.
         </p>
-        <h2>&sect;17 Vedtektsendring</h2>
+        <h2>&sect;16 Vedtektsendring</h2>
         <p>
           Endringer i disse vedtekter kan kun foretas på ordinært eller ekstraordinært årsmøte etter å ha vært på
           sakslisten. Dette krever 2/3 flertall av de avgitte stemmene.
         </p>
-        <h2>&sect;18 Oppløsning</h2>
+        <h2>&sect;17 Oppløsning</h2>
         <p>Denne bestemmelsen kan ikke endres.</p>
         <p>
           Oppløsning av Jack Army Scandinavia kan bare behandles på ordinært årsmøte. Blir oppløsning vedtatt med minst
@@ -189,7 +189,7 @@ export default function StatutesPage() {
         <p>
           Sammenslutning med andre foreninger anses ikke som oppløsning av klubben. Vedtak om sammenslutning og
           nødvendige vedtektsendringer i tilknytning til dette treffes i samsvar med bestemmelsene om vedtektsendring,
-          jf. &sect;17.
+          jf. &sect;16.
         </p>
       </article>
     </Layout>
