@@ -4,7 +4,7 @@ Innlegg ligger i mappen `data/_posts` som Markdownfiler med støtte for metainfo
 
 ## Legge til et innlegg gjennom nettsiden til Github
 
-1. Repo: https://github.com/jackarmyscandinavia/jackarmyscandinavia.github.io
+1. Repo: https://github.com/jackarmyscandinavia/jackarmyscandinavia-website
 
 2. Opprett en branch kalt `post/[name]` hvor `[name]` lar deg kjenne igjen branchen din (og gjerne hinter til innholdet). Du kan bruke bindestrek for å dele ord.
 
