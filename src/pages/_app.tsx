@@ -1,4 +1,3 @@
-import React from 'react';
 import Script from 'next/script';
 import { AppProps } from 'next/app';
 import cn from 'classnames';

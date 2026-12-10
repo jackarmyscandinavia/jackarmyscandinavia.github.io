@@ -1,5 +1,4 @@
-import React from 'react';
-import Image from 'next/image';
+import Image from 'next-image-export-optimizer';
 import Link from 'next/link';
 import cn from 'classnames';
 
