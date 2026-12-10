@@ -1,6 +1,5 @@
-import React from 'react';
 import Head from 'next/head';
-import Image from 'next/image';
+import Image from 'next-image-export-optimizer';
 
 import Layout from 'src/components/DefaultLayout';
 import style from 'src/styles/pages/about.module.scss';
