@@ -28,6 +28,9 @@ const Layout = ({ children, className }: Props) => {
   return (
     <div className={cn(className, style.layout)}>
       <Meta />
+      <a className={style.skipLink} href="#main">
+        Hopp til innhold
+      </a>
       <Header
         className={style.header}
         isMenuOpen={isMenuOpen}
@@ -36,7 +39,9 @@ const Layout = ({ children, className }: Props) => {
         onMenuIconClick={() => setMenuOpen(!isMenuOpen)}
       />
       <Navigation className={style.nav} id={MENU_ID} isOpen={isMenuOpen} onClose={closeMenu} />
-      <main className={style.main}>{children}</main>
+      <main id="main" tabIndex={-1} className={style.main}>
+        {children}
+      </main>
       <Footer className={style.footer} />
     </div>
   );

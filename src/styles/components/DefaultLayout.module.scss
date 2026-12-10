@@ -16,6 +16,21 @@
     align-self: stretch;
   }
 
+  .skipLink {
+    position: absolute;
+    top: 0.5rem;
+    left: 0.5rem;
+    z-index: 20;
+    padding: 0.75rem 1rem;
+    color: white;
+    background-color: black;
+    transform: translateY(-200%);
+
+    &:focus {
+      transform: none;
+    }
+  }
+
   .main {
     flex: 1 1 auto;
     margin-top: 1rem;
@@ -24,6 +39,14 @@
 
     transition-property: padding;
     transition-duration: 200ms;
+
+    &:focus {
+      outline: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
 
     @media screen and (min-width: constants.$maxWidth) {
       padding: 1rem;

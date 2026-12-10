@@ -23,6 +23,7 @@ export default function Index({ allPosts }: Props) {
         <meta property="og:description" content={details.description} />
         <meta property="og:type" content={'website'} />
       </Head>
+      <h1 className="visually-hidden">Nyheter</h1>
       {allPosts.map((post) => (
         <PostPreview
           className={style.postPrev}

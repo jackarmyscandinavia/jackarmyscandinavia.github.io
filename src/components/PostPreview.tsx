@@ -19,28 +19,28 @@ type Props = {
 
 const PostPreview = ({ className, title, coverImage, date, excerpt, author, slug }: Props) => {
   return (
-    <section className={cn(className, style.postPreview)}>
-      <Link className={style.imageLink} as={`/posts/${slug}`} href="/posts/[slug]" aria-label={title}>
+    <article className={cn(className, style.postPreview)}>
+      {/* Same target as the title link: keep it out of the tab order and the accessibility tree. */}
+      <Link className={style.imageLink} as={`/posts/${slug}`} href="/posts/[slug]" tabIndex={-1} aria-hidden="true">
         <Image
           className={style.image}
-          title={title}
           src={coverImage}
           width={360}
           height={270}
-          alt={title}
+          alt=""
           sizes={'(min-width: 40rem) 22rem, 40rem'}
         />
       </Link>
-      <h3 className={style.title}>
+      <h2 className={style.title}>
         <Link as={`/posts/${slug}`} href="/posts/[slug]">
           {title}
         </Link>
-      </h3>
+      </h2>
       <span className={style.meta}>
         {formatDate(date)}, {author.name}
       </span>
       <p className={style.excerpt}>{excerpt}</p>
-    </section>
+    </article>
   );
 };
 
