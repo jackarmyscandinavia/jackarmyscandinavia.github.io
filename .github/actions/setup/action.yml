@@ -1,0 +1,22 @@
+name: Set up Node and dependencies
+description: >
+  Installs Node and the dependencies. node_modules is cached by the lockfile and Node version, so the jobs that run
+  in parallel (and later runs) restore it instead of each running npm ci.
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v7
+      id: node
+      with:
+        node-version: lts/*
+
+    - uses: actions/cache@v6
+      id: modules
+      with:
+        path: node_modules
+        key: node-modules-${{ runner.os }}-node-${{ steps.node.outputs.node-version }}-${{ hashFiles('package-lock.json') }}
+
+    - if: steps.modules.outputs.cache-hit != 'true'
+      shell: bash
+      run: npm ci
