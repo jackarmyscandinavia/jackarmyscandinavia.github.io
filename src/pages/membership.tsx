@@ -1,13 +1,12 @@
 import Head from 'next/head';
 import Link from 'next/link';
 import Image from 'next/image';
+import cn from 'classnames';
+
+import clubdetails from 'data/clubdetails.json';
 
 import Layout from 'src/components/DefaultLayout';
 import style from 'src/styles/pages/membership.module.scss';
-
-const onJoinClick = () => {
-  window.open('http://eepurl.com/imVFDo', '_blank');
-};
 
 export default function MembershipPage() {
   const title = 'Jack Army Scandinavia | Medlemskap';
@@ -74,9 +73,14 @@ export default function MembershipPage() {
         </p>
       </article>
       <div className={style.joinButtonContainer}>
-        <button className={style.joinButton} onClick={onJoinClick}>
-          Bli medlem!
-        </button>
+        <a
+          className={cn('button', style.joinButton)}
+          href={clubdetails.joinLink}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Bli medlem!<span className="visually-hidden"> (åpnes i nytt vindu)</span>
+        </a>
       </div>
     </Layout>
   );
