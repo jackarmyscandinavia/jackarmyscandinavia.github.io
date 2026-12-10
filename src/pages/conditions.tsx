@@ -122,7 +122,7 @@ export default function ConditionsPage() {
           Klager rettes til selger innen rimelig tid, jf. punkt 9 og 10. Partene skal forsøke å løse eventuelle tvister
           i minnelighet. Dersom dette ikke lykkes, kan kjøperen ta kontakt med Forbrukertilsynet for mekling.
           Forbrukertilsynet er tilgjengelig på telefon 23 400 600 eller{' '}
-          <Link href={'www.forbrukertilsynet.no'} target="_blank">
+          <Link href={'https://www.forbrukertilsynet.no/'} target="_blank">
             www.forbrukertilsynet.no
           </Link>
           .

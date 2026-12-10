@@ -11,15 +11,18 @@
   }
 
   .image {
-    max-width: 100%;
+    width: 100%;
+    height: auto;
     display: block;
     margin: 0 auto;
   }
 
   .embedded {
     display: block;
-    margin: 0 auto;
+    margin: 2rem auto 0;
     border: none;
-    max-width: 100%;
+    width: 100%;
+    max-width: 48rem;
+    aspect-ratio: 16 / 9;
   }
 }

@@ -28,7 +28,7 @@ const PostPreview = ({ className, title, coverImage, date, excerpt, author, slug
           width={360}
           height={270}
           alt=""
-          sizes={'(min-width: 40rem) 22rem, 40rem'}
+          sizes={'(min-width: 64rem) 25rem, (min-width: 40rem) 40vw, 100vw'}
         />
       </Link>
       <h2 className={style.title}>

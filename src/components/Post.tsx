@@ -1,4 +1,5 @@
 import Head from 'next/head';
+import Image from 'next/image';
 import cn from 'classnames';
 
 import type Author from 'src/interfaces/author';
@@ -28,15 +29,22 @@ const Post = ({ title, coverImage, date, author, content, ogImageUrl, embeddedYo
       <div className={style.meta}>
         {formatDate(date)}, {author.name}
       </div>
-      <img className={style.image} src={coverImage} alt="" sizes="(max-width: 40rem) 40rem, 64rem" />
+      {/* Cover images vary in shape: width/height only reserve a 16:9 box; CSS keeps the real ratio. */}
+      <Image
+        className={style.image}
+        src={coverImage}
+        alt=""
+        width={1024}
+        height={576}
+        sizes="(min-width: 64rem) 62rem, 100vw"
+        preload
+      />
       <div className={cn(style.content, markdownStyles.markdown)} dangerouslySetInnerHTML={{ __html: content }} />
       {embeddedYouTube && (
         <iframe
           className={style.embedded}
-          width="560"
-          height="315"
-          src="https://www.youtube.com/embed/11W17bc9xow"
-          title="YouTube video player"
+          src={embeddedYouTube}
+          title={`Video: ${title}`}
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
           allowFullScreen
         ></iframe>

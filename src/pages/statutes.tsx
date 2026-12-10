@@ -168,7 +168,7 @@ export default function StatutesPage() {
             Administrere og føre nødvendig kontroll med klubbens økonomi i henhold til de til enhver tid gjeldende
             instrukser og bestemmelser.
           </li>
-          <li>Representere Jack Army Norway utad.</li>
+          <li>Representere Jack Army Scandinavia utad.</li>
         </ol>
         <p>Styret skal holde møte når lederen eller et flertall av styremedlemmene forlanger det.</p>
         <p>
