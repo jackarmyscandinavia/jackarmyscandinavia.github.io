@@ -1,3 +1,4 @@
+import type { Ref } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import cn from 'classnames';
@@ -10,14 +11,13 @@ import clubdetails from 'data/clubdetails.json';
 
 type HeaderProps = {
   className?: string;
+  isMenuOpen?: boolean;
+  menuId?: string;
+  menuButtonRef?: Ref<HTMLButtonElement>;
   onMenuIconClick?: () => void;
 };
 
-const Header = ({ className, onMenuIconClick }: HeaderProps) => {
-  const onJoinClick = () => {
-    window.open('http://eepurl.com/imVFDo', '_blank');
-  };
-
+const Header = ({ className, isMenuOpen, menuId, menuButtonRef, onMenuIconClick }: HeaderProps) => {
   return (
     <header className={cn(className, style.headerWrapper)}>
       <div className={style.header}>
@@ -34,10 +34,25 @@ const Header = ({ className, onMenuIconClick }: HeaderProps) => {
           <h1 className={style.title}>{`${clubdetails.name}`}</h1>
           <h2 className={style.subtitle}>Official Swansea City Supporters Club</h2>
         </Link>
-        <button className={style.joinButton} onClick={onJoinClick}>
-          Bli medlem!
+        <a
+          className={cn('button', style.joinButton)}
+          href={clubdetails.joinLink}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Bli medlem!<span className="visually-hidden"> (åpnes i nytt vindu)</span>
+        </a>
+        <button
+          ref={menuButtonRef}
+          type="button"
+          className={style.menuButton}
+          aria-label="Meny"
+          aria-expanded={isMenuOpen}
+          aria-controls={menuId}
+          onClick={onMenuIconClick}
+        >
+          <MenuIcon className={style.menuIcon} />
         </button>
-        <MenuIcon className={style.menuIcon} onClick={onMenuIconClick} />
       </div>
     </header>
   );

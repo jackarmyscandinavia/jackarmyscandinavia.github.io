@@ -43,7 +43,7 @@
   }
 
   .meta {
-    font-weight: 200;
+    color: #444444;
     @media screen and (min-width: constants.$mobileMaxWidth) {
       grid-area: meta;
     }

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useCallback, useRef, useState } from 'react';
 import cn from 'classnames';
 
 import Header from 'src/components/Header';
@@ -13,17 +13,32 @@ type Props = {
   className?: string;
 };
 
+const MENU_ID = 'main-menu';
+
 const Layout = ({ children, className }: Props) => {
   const [isMenuOpen, setMenuOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+
+  const closeMenu = useCallback(() => {
+    setMenuOpen(false);
+    // Return focus to the button that opened the menu.
+    menuButtonRef.current?.focus();
+  }, []);
 
   return (
-    <section className={cn(className, style.layout)}>
+    <div className={cn(className, style.layout)}>
       <Meta />
-      <Header className={style.header} onMenuIconClick={() => setMenuOpen(!isMenuOpen)} />
-      <Navigation className={style.nav} isOpen={isMenuOpen} onClose={() => setMenuOpen(false)} />
+      <Header
+        className={style.header}
+        isMenuOpen={isMenuOpen}
+        menuId={MENU_ID}
+        menuButtonRef={menuButtonRef}
+        onMenuIconClick={() => setMenuOpen(!isMenuOpen)}
+      />
+      <Navigation className={style.nav} id={MENU_ID} isOpen={isMenuOpen} onClose={closeMenu} />
       <main className={style.main}>{children}</main>
       <Footer className={style.footer} />
-    </section>
+    </div>
   );
 };
 
