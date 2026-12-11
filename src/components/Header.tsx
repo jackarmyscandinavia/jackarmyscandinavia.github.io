@@ -32,7 +32,7 @@ export default function Header({ className, isMenuOpen, menuId, menuButtonRef, o
             />
           </div>
           <span className={style.title}>{clubDetails.name}</span>
-          <span className={style.subtitle}>Official Swansea City Supporters Club</span>
+          <span className={style.subtitle}>{clubDetails.subtitle}</span>
         </Link>
         <JoinButton className={style.joinButton} />
         <button
