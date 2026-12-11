@@ -11,6 +11,10 @@ export type ClubDetails = {
   address: { first: string; second?: string; zip: string; city: string; country: string };
   email: string;
   phone: string;
+  /** A Discord invite that never expires. swanseacity.no/discord leads here. */
+  discordLink: string;
+  /** The club's Facebook page. swanseacity.no/facebook leads here. */
+  facebookLink: string;
   joinLink: string;
   unsubscribeLink: string;
 };

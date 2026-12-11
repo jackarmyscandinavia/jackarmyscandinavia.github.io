@@ -109,6 +109,11 @@ singletons:
         label: Innhold
         hint: Tekst i doble klammer, som {{email}} eller {{address.city}}, fylles inn fra klubbens kontaktopplysninger.
         widget: markdown
+  - name: community
+    label: Fellesskap
+    icon: forum
+    file: data/pages/community.md
+    fields: *page_fields
   - name: membership
     label: Medlemskap
     icon: card_membership
@@ -159,6 +164,14 @@ singletons:
           - { name: country, label: Land, widget: string }
       - { name: email, label: E-post, widget: string }
       - { name: phone, label: Telefon, hint: Norsk nummer, f.eks. 906 50 981., widget: string }
+      - name: discordLink
+        label: Discord-invitasjon
+        hint: En invitasjonslenke som aldri utløper, f.eks. https://discord.gg/xfhabn5. swanseacity.no/discord leder hit.
+        widget: string
+      - name: facebookLink
+        label: Facebookside
+        hint: Full adresse til klubbens Facebookside. swanseacity.no/facebook leder hit.
+        widget: string
       - name: joinLink
         label: Innmeldingslenke
         hint: Lenken bak «Bli medlem»-knappene.

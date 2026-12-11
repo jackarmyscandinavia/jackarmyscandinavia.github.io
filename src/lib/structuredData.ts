@@ -17,6 +17,8 @@ export function organizationData() {
     email: clubDetails.email,
     telephone: phoneHref.replace(/^tel:/, ''),
     taxID: clubDetails.orgnr,
+    // The club's own profiles elsewhere, so search engines know they belong to the same club.
+    sameAs: [clubDetails.facebookLink, clubDetails.discordLink],
     address: {
       '@type': 'PostalAddress',
       streetAddress: [address.first, address.second].filter(Boolean).join(', '),

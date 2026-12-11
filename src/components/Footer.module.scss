@@ -11,6 +11,7 @@
   align-items: stretch;
 
   .basedata,
+  .social,
   .conditions,
   .address {
     display: flex;
@@ -23,6 +24,18 @@
     @media screen and (min-width: constants.$mobileMaxWidth) {
       margin: 0.5rem 1rem;
     }
+  }
+
+  .social a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .icon {
+    width: 1.25rem;
+    height: 1.25rem;
+    fill: currentColor;
   }
 
   @media screen and (min-width: constants.$mobileMaxWidth) {

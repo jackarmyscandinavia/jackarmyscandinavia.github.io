@@ -8,6 +8,7 @@ export const mainNav: NavLink[] = [
   { href: '/', label: 'Hjem' },
   { href: '/about', label: 'Om oss' },
   { href: '/membership', label: 'Medlemskap' },
+  { href: '/community', label: 'Fellesskap' },
 ];
 
 /** Links to the club's terms, in the footer. */

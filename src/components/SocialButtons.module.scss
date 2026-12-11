@@ -1,0 +1,50 @@
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+// "a" so it outranks the site-wide .button style (display: inline-block), whichever loads last.
+a.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.75rem 1.25rem;
+  font-size: 1.125rem;
+}
+
+// Darker than each brand's own colour, so white text on them is easy to read (at least 4.5:1).
+.discord {
+  background-color: #4752c4;
+
+  &:hover,
+  &:active {
+    background-color: #3c45a5;
+  }
+}
+
+.facebook {
+  background-color: #1259c3;
+
+  &:hover,
+  &:active {
+    background-color: #0d4aa3;
+  }
+}
+
+.icon {
+  flex: 0 0 auto;
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: currentColor;
+}
+
+.small a.button {
+  padding: 0.5rem 1rem;
+  font-size: 1rem;
+}
+
+.small .icon {
+  width: 1.25rem;
+  height: 1.25rem;
+}
