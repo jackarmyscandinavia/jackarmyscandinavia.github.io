@@ -21,7 +21,7 @@ export default function PostPreview({ className, post }: PostPreviewProps) {
       <Link className={style.imageLink} href={href} tabIndex={-1} aria-hidden="true">
         <Image
           className={style.image}
-          src={coverImage}
+          src={coverImage.src}
           width={360}
           height={270}
           alt=""

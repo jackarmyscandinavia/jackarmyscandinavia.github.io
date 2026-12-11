@@ -10,6 +10,7 @@ import {
   requireObject,
   requireString,
 } from '@/lib/frontmatter';
+import { getImageSize, type ImageSize } from '@/lib/imageSize';
 import { readMarkdownFile } from '@/lib/markdown';
 
 const postsDirectory = 'data/posts';
@@ -24,7 +25,8 @@ export type PostMeta = {
   title: string;
   date: string;
   excerpt: string;
-  coverImage: string;
+  /** The image's path in public/ and its size in pixels, read from the file. */
+  coverImage: ImageSize & { src: string };
   author: Author;
 };
 
@@ -48,9 +50,13 @@ function parseMeta(slug: string, data: Frontmatter, file: string): PostMeta {
     title: requireString(data, 'title', file),
     date: requireDate(data, 'date', file),
     excerpt: requireString(data, 'excerpt', file),
-    coverImage: requireString(data, 'coverImage', file),
+    coverImage: coverImage(requireString(data, 'coverImage', file), file),
     author: { name: requireString(requireObject(data, 'author', file), 'name', `${file} (author)`) },
   };
+}
+
+function coverImage(src: string, file: string): PostMeta['coverImage'] {
+  return { src, ...getImageSize(src, file) };
 }
 
 export function getPostSlugs(): string[] {
@@ -80,7 +86,7 @@ export async function getPost(slug: string): Promise<PostData | null> {
   const ogImage = optionalObject(data, 'ogImage', file);
   return {
     ...meta,
-    ogImage: (ogImage && optionalString(ogImage, 'url', `${file} (ogImage)`)) ?? meta.coverImage,
+    ogImage: (ogImage && optionalString(ogImage, 'url', `${file} (ogImage)`)) ?? meta.coverImage.src,
     embeddedYouTube: optionalString(data, 'embeddedYouTube', file),
     content,
   };

@@ -20,13 +20,13 @@ export default function Post({ post }: PostProps) {
       <div className={style.meta}>
         {formatDate(date)}, {author.name}
       </div>
-      {/* Cover images vary in shape: width/height only reserve a 16:9 box; CSS keeps the real ratio. */}
+      {/* The image's real size, read when the site is built: the browser reserves a box of the right shape. */}
       <Image
         className={style.image}
-        src={coverImage}
+        src={coverImage.src}
         alt=""
-        width={1024}
-        height={576}
+        width={coverImage.width}
+        height={coverImage.height}
         sizes="(min-width: 64rem) 62rem, 100vw"
         preload
       />

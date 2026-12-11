@@ -3,12 +3,15 @@ import path from 'path';
 
 import { fillClubDetails } from '@/lib/clubDetails';
 import { optionalNumber, optionalObject, optionalString, requireString } from '@/lib/frontmatter';
+import { getImageSize } from '@/lib/imageSize';
 import { readMarkdownFile } from '@/lib/markdown';
 
 export type PageImage = {
   src: string;
   alt: string;
+  /** How wide it is shown, in pixels: "width" in the frontmatter. */
   width: number;
+  /** Worked out from the width and the shape of the image file, so the image is never stretched. */
   height: number;
   caption?: string;
   /** Which side the image floats to beside the text. */
@@ -40,11 +43,14 @@ export async function getContentPage(name: string): Promise<ContentPage> {
     if (float !== 'left' && float !== 'right') {
       throw new Error(`${imageFile}: "float" must be left or right`);
     }
+    const src = requireString(imageData, 'src', imageFile);
+    const size = getImageSize(src, file);
+    const width = optionalNumber(imageData, 'width', imageFile) ?? 256;
     image = {
-      src: requireString(imageData, 'src', imageFile),
+      src,
       alt: requireString(imageData, 'alt', imageFile),
-      width: optionalNumber(imageData, 'width', imageFile) ?? 256,
-      height: optionalNumber(imageData, 'height', imageFile) ?? 256,
+      width,
+      height: Math.round((width * size.height) / size.width),
       caption: optionalString(imageData, 'caption', imageFile),
       float,
     };

@@ -7,6 +7,10 @@ import JoinButton from '@/components/JoinButton';
 import MenuIcon from '@/components/icons/MenuIcon';
 import { clubDetails } from '@/lib/clubDetails';
 
+// Imported rather than named by address: Next.js knows its size, and caches it for good under a name that changes
+// with the file. The full-size logo, so it stays sharp on high-resolution screens.
+import logo from '../../public/images/Jack-Army-Scandinavia-Black.png';
+
 import style from './Header.module.scss';
 
 type HeaderProps = {
@@ -25,10 +29,12 @@ export default function Header({ className, isMenuOpen, menuId, menuButtonRef, o
           <div className={style.logowrapper}>
             <Image
               className={style.logo}
-              src="/images/Jack-Army-Scandinavia-Black-128x146.png"
-              alt={`${clubDetails.name} Logo`}
+              src={logo}
+              // The club's name is written right beside it, in the same link.
+              alt=""
               fill={true}
-              sizes={'(min-width: 40rem) 128px, 80px'}
+              // The box is 8rem (5rem on phones), less 0.5rem padding on each side.
+              sizes="(min-width: 40rem) 7rem, 4rem"
             />
           </div>
           <span className={style.title}>{clubDetails.name}</span>

@@ -5,7 +5,6 @@ image:
   src: '/images/Jack-Army-Scandinavia-Black.png'
   alt: 'Jack Army Scandinavia Logo'
   width: 200
-  height: 200
   float: left
 ---
 
