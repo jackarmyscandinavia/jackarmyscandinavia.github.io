@@ -11,6 +11,10 @@ const nextConfig = {
     // Keep them for 30 days: to change an image, add it under a new file name rather than replacing the old one.
     minimumCacheTTL: 60 * 60 * 24 * 30,
   },
+  // Sveltia CMS is a static page in public/admin/.
+  async redirects() {
+    return [{ source: '/admin', destination: '/admin/index.html', permanent: false }];
+  },
 };
 
 export default nextConfig;

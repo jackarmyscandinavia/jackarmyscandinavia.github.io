@@ -1,5 +1,8 @@
 node_modules
 public
 .next
-next-env.d.tspackage-lock.json
+next-env.d.ts
+package-lock.json
 out
+# Edited in Sveltia CMS, which writes its own formatting.
+data

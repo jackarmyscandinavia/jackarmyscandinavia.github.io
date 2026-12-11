@@ -8,8 +8,6 @@ image:
   float: right
 ---
 
-<!-- Text in double braces, such as {{email}}, is filled in from data/clubdetails.json. -->
-
 ## Avtalen
 
 Disse betingelsene omhandler kjøp av aktivt medlemskap i Jack Army Scandinavia. Avtalen består av disse betingelsene, [klubbens vedtekter](/statutes) samt opplysninger gitt i bestillingsløsningen.
