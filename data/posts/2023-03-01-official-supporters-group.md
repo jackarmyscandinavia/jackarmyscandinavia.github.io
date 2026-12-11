@@ -5,7 +5,6 @@ coverImage: '/images/Supporter-Flags-Jack-Army-Scandinavia.jpg'
 date: '2023-03-01'
 author:
   name: Eirik Reksten
-  picture: '/images/authors/eirik_reksten.jpg'
 ogImage:
   url: '/images/Supporter-Flags-Jack-Army-Scandinavia.jpg'
 ---

@@ -1,30 +1,20 @@
-import Head from 'next/head';
 import Image from 'next/image';
 import cn from 'classnames';
 
-import type Author from 'src/interfaces/author';
-import { formatDate } from 'src/lib/date';
+import { formatDate } from '@/lib/date';
+import type { PostData } from '@/lib/posts';
 
-import style from 'src/styles/components/Post.module.scss';
-import markdownStyles from 'src/styles/components/markdown-styles.module.scss';
+import style from './Post.module.scss';
+import markdownStyles from './markdown.module.scss';
 
 type PostProps = {
-  title: string;
-  coverImage: string;
-  date: string;
-  author: Author;
-  content: string;
-  embeddedYouTube?: string;
-  ogImageUrl: string;
+  post: PostData;
 };
 
-const Post = ({ title, coverImage, date, author, content, ogImageUrl, embeddedYouTube }: PostProps) => {
+export default function Post({ post }: PostProps) {
+  const { title, coverImage, date, author, html, embeddedYouTube } = post;
   return (
     <article className={style.post}>
-      <Head>
-        <title>{`Jack Army Scandinavia | ${title}`}</title>
-        <meta property="og:image" content={ogImageUrl} />
-      </Head>
       <h1 className={style.title}>{title}</h1>
       <div className={style.meta}>
         {formatDate(date)}, {author.name}
@@ -39,7 +29,7 @@ const Post = ({ title, coverImage, date, author, content, ogImageUrl, embeddedYo
         sizes="(min-width: 64rem) 62rem, 100vw"
         preload
       />
-      <div className={cn(style.content, markdownStyles.markdown)} dangerouslySetInnerHTML={{ __html: content }} />
+      <div className={cn(style.content, markdownStyles.markdown)} dangerouslySetInnerHTML={{ __html: html }} />
       {embeddedYouTube && (
         <iframe
           className={style.embedded}
@@ -51,6 +41,4 @@ const Post = ({ title, coverImage, date, author, content, ogImageUrl, embeddedYo
       )}
     </article>
   );
-};
-
-export default Post;
+}

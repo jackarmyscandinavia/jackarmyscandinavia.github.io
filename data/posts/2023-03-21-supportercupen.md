@@ -5,7 +5,6 @@ coverImage: '/images/supportercupen_2022.jpg'
 date: '2023-03-21'
 author:
   name: Eirik Reksten
-  picture: '/images/authors/eirik_reksten.jpg'
 ogImage:
   url: '/images/supportercupen_2022.jpg'
 ---

@@ -1,0 +1,40 @@
+@use '@/styles/abstracts/_constants' as constants;
+
+.page {
+  h2 {
+    font-size: 1.25rem;
+  }
+
+  // Keep a floated image inside the article.
+  &::after {
+    clear: both;
+    content: '';
+    display: block;
+  }
+}
+
+.figure {
+  max-width: 100%;
+  margin: 1rem auto;
+  text-align: center;
+
+  img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto;
+  }
+
+  // On phones the image sits above the text; it only floats beside the text when there is room for both.
+  @media screen and (min-width: constants.$mobileMaxWidth) {
+    &.left {
+      float: left;
+      margin: 0 1.5rem 1rem 0;
+    }
+
+    &.right {
+      float: right;
+      margin: 0 0 1rem 1.5rem;
+    }
+  }
+}
