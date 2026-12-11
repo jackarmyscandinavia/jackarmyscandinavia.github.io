@@ -1,12 +1,9 @@
-import fs from 'fs';
+import type { Root } from 'hast';
 import path from 'path';
-import matter from 'gray-matter';
 
 import { fillClubDetails } from '@/lib/clubDetails';
 import { optionalNumber, optionalObject, optionalString, requireString } from '@/lib/frontmatter';
-import { markdownToHtml } from '@/lib/markdown';
-
-const pagesDirectory = path.join(process.cwd(), 'data/pages');
+import { readMarkdownFile } from '@/lib/markdown';
 
 export type PageImage = {
   src: string;
@@ -26,12 +23,13 @@ export type ContentPage = {
   heading: string;
   description?: string;
   image?: PageImage;
-  html: string;
+  /** The page body, shown with components/Markdown. */
+  content: Root;
 };
 
 export async function getContentPage(name: string): Promise<ContentPage> {
   const file = path.join('data/pages', `${name}.md`);
-  const { data, content } = matter(fs.readFileSync(path.join(pagesDirectory, `${name}.md`), 'utf8'));
+  const { data, content } = await readMarkdownFile(file, { fill: (text) => fillClubDetails(text, file) });
 
   const title = requireString(data, 'title', file);
   const imageData = optionalObject(data, 'image', file);
@@ -57,6 +55,6 @@ export async function getContentPage(name: string): Promise<ContentPage> {
     heading: optionalString(data, 'heading', file) ?? title,
     description: optionalString(data, 'description', file),
     image,
-    html: await markdownToHtml(fillClubDetails(content, file)),
+    content,
   };
 }

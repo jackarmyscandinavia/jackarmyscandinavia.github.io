@@ -1,6 +1,6 @@
 import fs from 'fs';
 import path from 'path';
-import matter from 'gray-matter';
+import type { Root } from 'hast';
 
 import {
   type Frontmatter,
@@ -10,9 +10,9 @@ import {
   requireObject,
   requireString,
 } from '@/lib/frontmatter';
-import { markdownToHtml } from '@/lib/markdown';
+import { readMarkdownFile } from '@/lib/markdown';
 
-const postsDirectory = path.join(process.cwd(), 'data/posts');
+const postsDirectory = 'data/posts';
 
 export type Author = {
   name: string;
@@ -32,16 +32,14 @@ export type PostData = PostMeta & {
   /** Image shown when the post is shared. Defaults to the cover image. */
   ogImage: string;
   embeddedYouTube?: string;
-  /** The post body, rendered to HTML. */
-  html: string;
+  /** The post body, shown with components/Markdown. */
+  content: Root;
 };
 
-function readPostFile(slug: string): { data: Frontmatter; content: string; file: string } | null {
+async function readPost(slug: string) {
   const file = path.join('data/posts', `${slug}.md`);
-  const fullPath = path.join(postsDirectory, `${slug}.md`);
-  if (!fs.existsSync(fullPath)) return null;
-  const { data, content } = matter(fs.readFileSync(fullPath, 'utf8'));
-  return { data, content, file };
+  if (!fs.existsSync(file)) return null;
+  return { file, ...(await readMarkdownFile(file)) };
 }
 
 function parseMeta(slug: string, data: Frontmatter, file: string): PostMeta {
@@ -63,18 +61,19 @@ export function getPostSlugs(): string[] {
 }
 
 /** All posts, newest first. */
-export function getAllPostMeta(): PostMeta[] {
-  return getPostSlugs()
-    .map((slug) => {
-      const { data, file } = readPostFile(slug)!;
+export async function getAllPostMeta(): Promise<PostMeta[]> {
+  const posts = await Promise.all(
+    getPostSlugs().map(async (slug) => {
+      const { data, file } = (await readPost(slug))!;
       return parseMeta(slug, data, file);
-    })
-    .sort((a, b) => (a.date > b.date ? -1 : a.date < b.date ? 1 : 0));
+    }),
+  );
+  return posts.sort((a, b) => (a.date > b.date ? -1 : a.date < b.date ? 1 : 0));
 }
 
-/** One post with its body rendered to HTML, or null when there is no post with that slug. */
+/** One post with its body, or null when there is no post with that slug. */
 export async function getPost(slug: string): Promise<PostData | null> {
-  const post = readPostFile(slug);
+  const post = await readPost(slug);
   if (!post) return null;
   const { data, content, file } = post;
   const meta = parseMeta(slug, data, file);
@@ -83,6 +82,6 @@ export async function getPost(slug: string): Promise<PostData | null> {
     ...meta,
     ogImage: (ogImage && optionalString(ogImage, 'url', `${file} (ogImage)`)) ?? meta.coverImage,
     embeddedYouTube: optionalString(data, 'embeddedYouTube', file),
-    html: await markdownToHtml(content),
+    content,
   };
 }

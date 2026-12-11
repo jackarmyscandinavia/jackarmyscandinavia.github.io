@@ -3,8 +3,8 @@ import { getAllPostMeta } from '@/lib/posts';
 
 import style from './page.module.scss';
 
-export default function HomePage() {
-  const posts = getAllPostMeta();
+export default async function HomePage() {
+  const posts = await getAllPostMeta();
   return (
     <div className={style.index}>
       <h1 className="visually-hidden">Nyheter</h1>

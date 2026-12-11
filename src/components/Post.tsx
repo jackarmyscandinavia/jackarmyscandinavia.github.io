@@ -3,6 +3,7 @@ import cn from 'classnames';
 
 import { formatDate } from '@/lib/date';
 import type { PostData } from '@/lib/posts';
+import Markdown from '@/components/Markdown';
 
 import style from './Post.module.scss';
 import markdownStyles from './markdown.module.scss';
@@ -12,7 +13,7 @@ type PostProps = {
 };
 
 export default function Post({ post }: PostProps) {
-  const { title, coverImage, date, author, html, embeddedYouTube } = post;
+  const { title, coverImage, date, author, content, embeddedYouTube } = post;
   return (
     <article className={style.post}>
       <h1 className={style.title}>{title}</h1>
@@ -29,7 +30,7 @@ export default function Post({ post }: PostProps) {
         sizes="(min-width: 64rem) 62rem, 100vw"
         preload
       />
-      <div className={cn(style.content, markdownStyles.markdown)} dangerouslySetInnerHTML={{ __html: html }} />
+      <Markdown className={cn(style.content, markdownStyles.markdown)} content={content} />
       {embeddedYouTube && (
         <iframe
           className={style.embedded}
