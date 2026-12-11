@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import cn from 'classnames';
 
+import DiscordIcon from '@/components/icons/DiscordIcon';
+import FacebookIcon from '@/components/icons/FacebookIcon';
 import { footerNav } from '@/config/navigation';
 import { clubDetails, phoneHref } from '@/lib/clubDetails';
 
@@ -37,6 +39,16 @@ export default function Footer({ className }: FooterProps) {
           Tlf.: <a href={phoneHref}>{clubDetails.phone}</a>
         </span>
       </address>
+      <nav className={style.social} aria-label="Følg oss">
+        <a href={clubDetails.discordLink} target="_blank" rel="noopener noreferrer">
+          <DiscordIcon className={style.icon} />
+          Discord<span className="visually-hidden"> (åpnes i nytt vindu)</span>
+        </a>
+        <a href={clubDetails.facebookLink} target="_blank" rel="noopener noreferrer">
+          <FacebookIcon className={style.icon} />
+          Facebook<span className="visually-hidden"> (åpnes i nytt vindu)</span>
+        </a>
+      </nav>
       <nav className={style.conditions} aria-label="Vilkår">
         {footerNav.map(({ href, label }) => (
           <Link key={href} href={href}>

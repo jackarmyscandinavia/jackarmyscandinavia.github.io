@@ -1,3 +1,8 @@
+import fs from 'fs';
+
+// Edited in the CMS, so the links in it can change without touching this file.
+const clubDetails = JSON.parse(fs.readFileSync(new URL('./data/clubdetails.json', import.meta.url), 'utf8'));
+
 /**
  * @type {import('next').NextConfig}
  */
@@ -11,9 +16,14 @@ const nextConfig = {
     // Keep them for 30 days: to change an image, add it under a new file name rather than replacing the old one.
     minimumCacheTTL: 60 * 60 * 24 * 30,
   },
-  // Sveltia CMS is a static page in public/admin/.
   async redirects() {
-    return [{ source: '/admin', destination: '/admin/index.html', permanent: false }];
+    return [
+      // Sveltia CMS is a static page in public/admin/.
+      { source: '/admin', destination: '/admin/index.html', permanent: false },
+      // Short addresses to say out loud or print. Temporary, so browsers follow a changed link at once.
+      { source: '/discord', destination: clubDetails.discordLink, permanent: false },
+      { source: '/facebook', destination: clubDetails.facebookLink, permanent: false },
+    ];
   },
 };
 

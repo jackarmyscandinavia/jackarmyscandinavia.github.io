@@ -22,6 +22,10 @@ Prisen for aktivt medlemskap er pr. i dag 100 norske kroner pr. sesong.
 
 Som passivt medlem betaler man ikke medlemskontingent, men får kun tilgang til vårt nyhetsbrev og våre digitale kommunikasjonsplattformer. Man har ikke stemmerett ved årsmøtet og kan heller ikke delta i supportercupen.
 
+## Bli med i praten
+
+Medlemmer og andre Swanseasupportere møtes i kampchatten på [Discord]({{discordLink}}) under hver kamp, og på [Facebooksiden vår]({{facebookLink}}). Les mer om [fellesskapet](/community).
+
 ## Innmelding
 
 For å bli medlem, klikk knappen nedenfor (ekstern lenke åpnes) og fyll ut din informasjon. Oppgradering fra passivt til aktivt medlemskap skjer gjennom å betale via lenke i mottatt e-post.

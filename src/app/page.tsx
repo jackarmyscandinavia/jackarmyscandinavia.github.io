@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 
+import CommunityBanner from '@/components/CommunityBanner';
 import JsonLd from '@/components/JsonLd';
 import PostPreview from '@/components/PostPreview';
 import { pageMetadata } from '@/lib/metadata';
@@ -16,6 +17,7 @@ export default async function HomePage() {
     <div className={style.index}>
       <JsonLd data={organizationData()} />
       <h1 className="visually-hidden">Nyheter</h1>
+      <CommunityBanner />
       {posts.map((post, index) => (
         // The newest post's image is at the top of the page: load it first, as it is what visitors see first.
         <PostPreview className={style.postPrev} key={post.slug} post={post} preload={index === 0} />

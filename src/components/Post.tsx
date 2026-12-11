@@ -4,6 +4,7 @@ import cn from 'classnames';
 import { formatDate } from '@/lib/date';
 import type { PostData } from '@/lib/posts';
 import Markdown from '@/components/Markdown';
+import SocialButtons from '@/components/SocialButtons';
 
 import style from './Post.module.scss';
 import markdownStyles from './markdown.module.scss';
@@ -41,6 +42,13 @@ export default function Post({ post }: PostProps) {
           allowFullScreen
         ></iframe>
       )}
+      <aside className={style.discuss} aria-labelledby="discuss-heading">
+        <h2 id="discuss-heading" className={style.discussHeading}>
+          Hva mener du?
+        </h2>
+        <p>Diskuter saken med andre i Discord-chatten vår, eller kommenter den på Facebook.</p>
+        <SocialButtons small />
+      </aside>
     </article>
   );
 }

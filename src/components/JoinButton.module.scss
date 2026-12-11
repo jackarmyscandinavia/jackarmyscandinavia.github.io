@@ -1,0 +1,14 @@
+// "a" so it outranks the site-wide .button style (display: inline-block), whichever loads last.
+a.joinButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+}
+
+// Sized by the button's text, so it scales with it in the header and on the membership page.
+.icon {
+  flex: 0 0 auto;
+  width: auto;
+  height: 1.25em;
+  fill: currentColor;
+}
