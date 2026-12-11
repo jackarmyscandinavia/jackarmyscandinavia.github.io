@@ -18,6 +18,8 @@ Innlegg ligger i mappen `data/posts` som Markdownfiler med støtte for metainfor
 
 ![Legg inn bilde](docs/images/addimage.png)
 
+Skal du bytte ut et bilde, last det opp med et nytt filnavn i stedet for å erstatte det gamle: nettsiden husker de nedskalerte bildene i opptil 30 dager.
+
 5. Opprett en fil for innlegget under `data/posts/` kalt `[slug].md`, hvor `[slug]` er den siste delen av url'en for artikkelen. Se på filnavnene som ligger der fra før.
 
 ![Opprett fil](docs/images/createfile.png)

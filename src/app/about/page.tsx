@@ -6,7 +6,7 @@ import { getContentPage } from '@/lib/pages';
 
 export async function generateMetadata(): Promise<Metadata> {
   const { title, description } = await getContentPage('about');
-  return pageMetadata({ title, description });
+  return pageMetadata({ path: '/about', title, description });
 }
 
 export default async function AboutPage() {

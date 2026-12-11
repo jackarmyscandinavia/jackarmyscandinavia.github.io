@@ -10,9 +10,11 @@ import style from './PostPreview.module.scss';
 type PostPreviewProps = {
   className?: string;
   post: PostMeta;
+  /** Load the image ahead of the rest of the page: for the first post on the page only. */
+  preload?: boolean;
 };
 
-export default function PostPreview({ className, post }: PostPreviewProps) {
+export default function PostPreview({ className, post, preload = false }: PostPreviewProps) {
   const { title, coverImage, date, excerpt, author, slug } = post;
   const href = `/posts/${slug}`;
   return (
@@ -26,6 +28,7 @@ export default function PostPreview({ className, post }: PostPreviewProps) {
           height={270}
           alt=""
           sizes={'(min-width: 64rem) 25rem, (min-width: 40rem) 40vw, 100vw'}
+          preload={preload}
         />
       </Link>
       <h2 className={style.title}>
