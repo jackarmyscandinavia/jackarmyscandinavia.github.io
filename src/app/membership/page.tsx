@@ -9,7 +9,7 @@ import style from './page.module.scss';
 
 export async function generateMetadata(): Promise<Metadata> {
   const { title, description } = await getContentPage('membership');
-  return pageMetadata({ title, description });
+  return pageMetadata({ path: '/membership', title, description });
 }
 
 export default async function MembershipPage() {

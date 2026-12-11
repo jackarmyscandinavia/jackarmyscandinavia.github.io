@@ -1,9 +1,11 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
+import JsonLd from '@/components/JsonLd';
 import Post from '@/components/Post';
 import { pageMetadata } from '@/lib/metadata';
 import { getPost, getPostSlugs } from '@/lib/posts';
+import { articleData } from '@/lib/structuredData';
 
 // Only the posts in data/posts exist: any other slug is a 404.
 export const dynamicParams = false;
@@ -16,6 +18,7 @@ export async function generateMetadata({ params }: PageProps<'/posts/[slug]'>): 
   const post = await getPost((await params).slug);
   if (!post) return {};
   return pageMetadata({
+    path: `/posts/${post.slug}`,
     title: post.title,
     description: post.excerpt,
     image: post.ogImage,
@@ -26,5 +29,10 @@ export async function generateMetadata({ params }: PageProps<'/posts/[slug]'>): 
 export default async function PostPage({ params }: PageProps<'/posts/[slug]'>) {
   const post = await getPost((await params).slug);
   if (!post) notFound();
-  return <Post post={post} />;
+  return (
+    <>
+      <JsonLd data={articleData(post)} />
+      <Post post={post} />
+    </>
+  );
 }

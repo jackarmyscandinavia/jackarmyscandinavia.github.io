@@ -35,6 +35,8 @@ export default function Header({ className, isMenuOpen, menuId, menuButtonRef, o
               fill={true}
               // The box is 8rem (5rem on phones), less 0.5rem padding on each side.
               sizes="(min-width: 40rem) 7rem, 4rem"
+              // At the top of every page: don't wait for the browser to work out that it is in view.
+              loading="eager"
             />
           </div>
           <span className={style.title}>{clubDetails.name}</span>

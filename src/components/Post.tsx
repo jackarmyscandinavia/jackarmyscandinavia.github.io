@@ -36,6 +36,7 @@ export default function Post({ post }: PostProps) {
           className={style.embedded}
           src={embeddedYouTube}
           title={`Video: ${title}`}
+          loading="lazy"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
           allowFullScreen
         ></iframe>
