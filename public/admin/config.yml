@@ -1,0 +1,126 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+
+# Sveltia CMS, opened at /admin. The fields mirror what src/lib/posts.ts and src/lib/pages.ts read from the
+# frontmatter: a field added or renamed there must be changed here too.
+
+backend:
+  name: github
+  repo: jackarmyscandinavia/jackarmyscandinavia-website
+  branch: main
+  # "Sign In with GitHub" needs an OAuth client (sveltia-cms-auth) set as base_url. Until there is one, sign in with
+  # a fine-grained GitHub token that can read and write Contents.
+  auth_methods: [token]
+
+media_folder: /public/images
+public_folder: /images
+media_libraries:
+  default:
+    config:
+      # "Blog Photo 1.jpg" becomes "blog-photo-1.jpg".
+      slugify_filename: true
+
+output:
+  # The site's checks fail on an optional field written as an empty value, so leave empty ones out.
+  omit_empty_optional_fields: true
+  yaml:
+    quote: single
+
+collections:
+  - name: posts
+    label: Innlegg
+    label_singular: Innlegg
+    icon: article
+    folder: data/posts
+    extension: md
+    format: frontmatter
+    create: true
+    slug: '{{year}}-{{month}}-{{day}}-{{slug}}'
+    summary: '{{date}} – {{title}}'
+    sortable_fields: [date, title]
+    preview_path: /posts/{{slug}}
+    fields:
+      - { name: title, label: Tittel, widget: string }
+      - name: excerpt
+        label: Utdrag
+        hint: Vises på forsiden. Du kan f.eks. kopiere inn første avsnitt.
+        widget: text
+      - name: coverImage
+        label: Artikkelbilde
+        widget: image
+        hint: Skal du bytte et bilde, last opp et nytt i stedet for å erstatte det gamle (nettsiden husker bildene i 30 dager).
+      - { name: date, label: Dato, widget: datetime, type: date, default: '{{now}}' }
+      - name: author
+        label: Forfatter
+        widget: object
+        fields:
+          - { name: name, label: Navn, widget: string }
+      - name: embeddedYouTube
+        label: YouTube-lenke
+        hint: En YouTube-video som vises i innlegget.
+        widget: string
+        required: false
+      - name: ogImage
+        label: Delingsbilde
+        hint: Bildet som vises når innlegget deles. Uten dette brukes artikkelbildet.
+        widget: object
+        required: false
+        fields:
+          - { name: url, label: Bilde, widget: image }
+      - { name: body, label: Innhold, widget: markdown }
+
+singletons:
+  - name: about
+    label: Om oss
+    icon: info
+    file: data/pages/about.md
+    fields: &page_fields
+      - name: title
+        label: Tittel
+        hint: Vises i nettleserfanen og når siden deles.
+        widget: string
+      - name: heading
+        label: Overskrift
+        hint: Sidens hovedoverskrift. Uten denne brukes tittelen.
+        widget: string
+        required: false
+      - name: description
+        label: Beskrivelse
+        hint: Vises i søkeresultater og når siden deles.
+        widget: text
+        required: false
+      - name: image
+        label: Bilde
+        hint: Vises ved siden av teksten.
+        widget: object
+        required: false
+        fields:
+          - { name: src, label: Bilde, widget: image }
+          - { name: alt, label: Alternativ tekst, hint: Beskriv bildet for de som ikke ser det., widget: string }
+          - { name: width, label: Bredde i piksler, widget: number, value_type: int, default: 256 }
+          - { name: caption, label: Bildetekst, widget: string, required: false }
+          - name: float
+            label: Plassering
+            widget: select
+            default: right
+            options:
+              - { label: Høyre, value: right }
+              - { label: Venstre, value: left }
+      - name: body
+        label: Innhold
+        hint: Tekst i doble klammer, som {{email}} eller {{address.city}}, fylles inn fra klubbens kontaktopplysninger.
+        widget: markdown
+  - name: membership
+    label: Medlemskap
+    icon: card_membership
+    file: data/pages/membership.md
+    fields: *page_fields
+  - name: statutes
+    label: Vedtekter
+    icon: gavel
+    file: data/pages/statutes.md
+    fields: *page_fields
+  - name: conditions
+    label: Salgsvilkår for medlemskap
+    icon: receipt_long
+    file: data/pages/conditions.md
+    fields: *page_fields

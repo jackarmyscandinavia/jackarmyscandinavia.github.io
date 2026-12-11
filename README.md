@@ -2,6 +2,14 @@
 
 Innlegg ligger i mappen `data/posts` som Markdownfiler med støtte for metainformasjon. Legger man inn en ny markdownfil der vil den dukke opp som en ny artikkel (eventuelt ved publiseringsdato).
 
+## Redigere innhold i Sveltia CMS
+
+Innlegg og tekstsidene kan redigeres i Sveltia CMS på `/admin` (f.eks. https://swanseacity.no/admin). Logg inn med et GitHub-token (fine-grained, med lese- og skrivetilgang til «Contents» i repoet). Endringer lagres som commits direkte på `main`.
+
+Lokalt: kjør `npm run dev`, åpne http://localhost:3000/admin i Chrome eller Edge, velg «Work with Local Repository» og velg prosjektmappen. Da lagres endringene rett i filene her.
+
+Feltene i CMS-et er satt opp i `public/admin/config.yml`. Legger man til eller endrer et felt i `src/lib/posts.ts` eller `src/lib/pages.ts`, må det endres der også.
+
 ## Legge til et innlegg gjennom nettsiden til Github
 
 1. Repo: https://github.com/jackarmyscandinavia/jackarmyscandinavia-website
