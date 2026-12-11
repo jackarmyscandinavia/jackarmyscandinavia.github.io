@@ -1,6 +1,19 @@
 import details from '../../data/clubdetails.json';
 
-export type ClubDetails = typeof details;
+/** data/clubdetails.json, edited in the CMS. An empty optional field is left out of the file when it is saved. */
+export type ClubDetails = {
+  name: string;
+  orgnr: string;
+  shortDescription: string;
+  subtitle: string;
+  description: string;
+  website: string;
+  address: { first: string; second?: string; zip: string; city: string; country: string };
+  email: string;
+  phone: string;
+  joinLink: string;
+  unsubscribeLink: string;
+};
 
 export const clubDetails: ClubDetails = details;
 

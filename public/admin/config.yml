@@ -124,3 +124,43 @@ singletons:
     icon: receipt_long
     file: data/pages/conditions.md
     fields: *page_fields
+  - divider: true
+  - name: clubdetails
+    label: Klubbinformasjon
+    icon: badge
+    file: data/clubdetails.json
+    fields:
+      - { name: name, label: Klubbens navn, widget: string }
+      - { name: orgnr, label: Organisasjonsnummer, widget: string }
+      - name: shortDescription
+        label: Kort beskrivelse
+        hint: Vises etter klubbnavnet i nettleserfanen på forsiden.
+        widget: string
+      - name: subtitle
+        label: Undertittel
+        hint: Vises under klubbnavnet øverst på siden.
+        widget: string
+      - name: description
+        label: Beskrivelse
+        hint: Vises i søkeresultater og når siden deles, når en side ikke har sin egen.
+        widget: text
+      - name: website
+        label: Nettside
+        hint: Full adresse til nettsiden, brukt i lenker når sider deles.
+        widget: string
+      - name: address
+        label: Adresse
+        widget: object
+        fields:
+          - { name: first, label: Adresselinje 1, widget: string }
+          - { name: second, label: Adresselinje 2, widget: string, required: false }
+          - { name: zip, label: Postnummer, widget: string }
+          - { name: city, label: Sted, widget: string }
+          - { name: country, label: Land, widget: string }
+      - { name: email, label: E-post, widget: string }
+      - { name: phone, label: Telefon, hint: Norsk nummer, f.eks. 906 50 981., widget: string }
+      - name: joinLink
+        label: Innmeldingslenke
+        hint: Lenken bak «Bli medlem»-knappene.
+        widget: string
+      - { name: unsubscribeLink, label: Utmeldingslenke, widget: string }
