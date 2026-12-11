@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import cn from 'classnames';
 
+import Markdown from '@/components/Markdown';
 import type { ContentPage as ContentPageData } from '@/lib/pages';
 
 import style from './ContentPage.module.scss';
@@ -11,7 +12,7 @@ type ContentPageProps = {
 
 /** A text page from data/pages/: heading, an optional image beside the text, then the markdown body. */
 export default function ContentPage({ page }: ContentPageProps) {
-  const { heading, image, html } = page;
+  const { heading, image, content } = page;
   return (
     <article className={style.page}>
       <h1>{heading}</h1>
@@ -21,7 +22,7 @@ export default function ContentPage({ page }: ContentPageProps) {
           {image.caption && <figcaption>{image.caption}</figcaption>}
         </figure>
       )}
-      <div dangerouslySetInnerHTML={{ __html: html }} />
+      <Markdown content={content} />
     </article>
   );
 }
