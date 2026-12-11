@@ -6,7 +6,6 @@ image:
   src: '/images/jackarmy-300x300.jpg'
   alt: 'Swansea City Supporters (Jacks) with a flag'
   width: 300
-  height: 300
   caption: 'Supporterne til Swansea City går under navnet Jack Army.'
   float: right
 ---

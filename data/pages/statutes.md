@@ -5,7 +5,6 @@ image:
   src: '/images/Supporter-Flags-Jack-Army-Scandinavia.jpg'
   alt: 'Jack Army Scandinavia Flagg'
   width: 256
-  height: 144
   float: right
 ---
 
