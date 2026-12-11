@@ -5,7 +5,6 @@ coverImage: '/images/2023-03-21-sale-swans-store.jpg'
 date: '2023-03-20'
 author:
   name: Eirik Reksten
-  picture: '/images/authors/eirik_reksten.jpg'
 ogImage:
   url: '/images/2023-03-21-sale-swans-store.jpg'
 ---

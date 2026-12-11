@@ -2,26 +2,23 @@ import Link from 'next/link';
 import Image from 'next/image';
 import cn from 'classnames';
 
-import type Author from 'src/interfaces/author';
-import { formatDate } from 'src/lib/date';
+import { formatDate } from '@/lib/date';
+import type { PostMeta } from '@/lib/posts';
 
-import style from 'src/styles/components/PostPreview.module.scss';
+import style from './PostPreview.module.scss';
 
-type Props = {
+type PostPreviewProps = {
   className?: string;
-  title: string;
-  coverImage: string;
-  date: string;
-  excerpt: string;
-  author: Author;
-  slug: string;
+  post: PostMeta;
 };
 
-const PostPreview = ({ className, title, coverImage, date, excerpt, author, slug }: Props) => {
+export default function PostPreview({ className, post }: PostPreviewProps) {
+  const { title, coverImage, date, excerpt, author, slug } = post;
+  const href = `/posts/${slug}`;
   return (
     <article className={cn(className, style.postPreview)}>
       {/* Same target as the title link: keep it out of the tab order and the accessibility tree. */}
-      <Link className={style.imageLink} as={`/posts/${slug}`} href="/posts/[slug]" tabIndex={-1} aria-hidden="true">
+      <Link className={style.imageLink} href={href} tabIndex={-1} aria-hidden="true">
         <Image
           className={style.image}
           src={coverImage}
@@ -32,9 +29,7 @@ const PostPreview = ({ className, title, coverImage, date, excerpt, author, slug
         />
       </Link>
       <h2 className={style.title}>
-        <Link as={`/posts/${slug}`} href="/posts/[slug]">
-          {title}
-        </Link>
+        <Link href={href}>{title}</Link>
       </h2>
       <span className={style.meta}>
         {formatDate(date)}, {author.name}
@@ -42,6 +37,4 @@ const PostPreview = ({ className, title, coverImage, date, excerpt, author, slug
       <p className={style.excerpt}>{excerpt}</p>
     </article>
   );
-};
-
-export default PostPreview;
+}

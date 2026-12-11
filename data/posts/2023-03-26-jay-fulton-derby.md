@@ -5,7 +5,6 @@ coverImage: '/images/Jay Fulton Cardiff.jpg'
 date: '2023-03-26'
 author:
   name: Bård Olav Nilsen
-  picture: '/images/authors/[bilde av deg]'
 ogImage:
   url: '/images/Jay Fulton Cardiff.jpg'
 ---

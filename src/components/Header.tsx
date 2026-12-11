@@ -3,11 +3,11 @@ import Image from 'next/image';
 import Link from 'next/link';
 import cn from 'classnames';
 
-import logo from 'public/images/Jack-Army-Scandinavia-Black-128x146.png';
-import style from 'src/styles/components/Header.module.scss';
-import MenuIcon from 'src/components/icons/MenuIcon';
+import JoinButton from '@/components/JoinButton';
+import MenuIcon from '@/components/icons/MenuIcon';
+import { clubDetails } from '@/lib/clubDetails';
 
-import clubdetails from 'data/clubdetails.json';
+import style from './Header.module.scss';
 
 type HeaderProps = {
   className?: string;
@@ -17,7 +17,7 @@ type HeaderProps = {
   onMenuIconClick?: () => void;
 };
 
-const Header = ({ className, isMenuOpen, menuId, menuButtonRef, onMenuIconClick }: HeaderProps) => {
+export default function Header({ className, isMenuOpen, menuId, menuButtonRef, onMenuIconClick }: HeaderProps) {
   return (
     <header className={cn(className, style.headerWrapper)}>
       <div className={style.header}>
@@ -25,23 +25,16 @@ const Header = ({ className, isMenuOpen, menuId, menuButtonRef, onMenuIconClick 
           <div className={style.logowrapper}>
             <Image
               className={style.logo}
-              src={logo}
-              alt={`${clubdetails.name} Logo`}
+              src="/images/Jack-Army-Scandinavia-Black-128x146.png"
+              alt={`${clubDetails.name} Logo`}
               fill={true}
               sizes={'(min-width: 40rem) 128px, 80px'}
             />
           </div>
-          <span className={style.title}>{`${clubdetails.name}`}</span>
+          <span className={style.title}>{clubDetails.name}</span>
           <span className={style.subtitle}>Official Swansea City Supporters Club</span>
         </Link>
-        <a
-          className={cn('button', style.joinButton)}
-          href={clubdetails.joinLink}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Bli medlem!<span className="visually-hidden"> (åpnes i nytt vindu)</span>
-        </a>
+        <JoinButton className={style.joinButton} />
         <button
           ref={menuButtonRef}
           type="button"
@@ -56,6 +49,4 @@ const Header = ({ className, isMenuOpen, menuId, menuButtonRef, onMenuIconClick 
       </div>
     </header>
   );
-};
-
-export default Header;
+}

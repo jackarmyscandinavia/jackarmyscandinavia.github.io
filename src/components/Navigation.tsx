@@ -1,9 +1,13 @@
+'use client';
+
 import { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import cn from 'classnames';
 
-import style from 'src/styles/components/Navigation.module.scss';
-import CloseIcon from 'src/components/icons/CloseIcon';
+import CloseIcon from '@/components/icons/CloseIcon';
+import { mainNav } from '@/config/navigation';
+
+import style from './Navigation.module.scss';
 
 type NavigationProps = {
   className?: string;
@@ -12,7 +16,7 @@ type NavigationProps = {
   onClose?: () => void;
 };
 
-export const Navigation = ({ className, id, isOpen, onClose }: NavigationProps) => {
+export default function Navigation({ className, id, isOpen, onClose }: NavigationProps) {
   const closeButtonRef = useRef<HTMLButtonElement>(null);
 
   // When the mobile menu opens, move focus into it and let Escape close it.
@@ -30,15 +34,11 @@ export const Navigation = ({ className, id, isOpen, onClose }: NavigationProps) 
     <nav className={cn(className, style.navigationWrapper)} aria-label="Hovedmeny">
       <div id={id} className={cn(style.navigation, isOpen && style.open)}>
         <ul className={style.menu}>
-          <li className={style.item}>
-            <Link href="/">{'Hjem'}</Link>
-          </li>
-          <li className={style.item}>
-            <Link href="/about">{'Om oss'}</Link>
-          </li>
-          <li className={style.item}>
-            <Link href="/membership">{'Medlemskap'}</Link>
-          </li>
+          {mainNav.map(({ href, label }) => (
+            <li key={href} className={style.item}>
+              <Link href={href}>{label}</Link>
+            </li>
+          ))}
         </ul>
         <button
           ref={closeButtonRef}
@@ -52,6 +52,4 @@ export const Navigation = ({ className, id, isOpen, onClose }: NavigationProps) 
       </div>
     </nav>
   );
-};
-
-export default Navigation;
+}

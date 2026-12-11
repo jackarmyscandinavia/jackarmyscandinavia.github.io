@@ -6,7 +6,6 @@ embeddedYouTube: 'https://www.youtube.com/embed/11W17bc9xow'
 date: '2023-03-10'
 author:
   name: Eirik Reksten
-  picture: '/images/authors/eirik_reksten.jpg'
 ogImage:
   url: '/images/2013-league-cup-winners.jpg'
 ---
