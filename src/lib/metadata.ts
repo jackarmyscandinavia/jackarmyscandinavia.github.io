@@ -3,12 +3,33 @@ import type { Metadata } from 'next';
 import { clubDetails } from '@/lib/clubDetails';
 
 /** Title of the front page, and of any page that sets none. */
-export const siteTitle = `${clubDetails.name} | ${clubDetails.shortDescription}`;
+const siteTitle = `${clubDetails.name} | ${clubDetails.shortDescription}`;
 
 /** Page titles become "Jack Army Scandinavia | <title>". */
-export const titleTemplate = `${clubDetails.name} | %s`;
+const titleTemplate = `${clubDetails.name} | %s`;
 
-export const defaultShareImage = '/images/Supporter-Flags-Jack-Army-Scandinavia.jpg';
+const defaultShareImage = '/images/Supporter-Flags-Jack-Army-Scandinavia.jpg';
+
+/** The sharing (Open Graph) fields every page fills in, with the site's defaults. */
+function sharedFields(fullTitle: string, description?: string, image?: string) {
+  return {
+    title: fullTitle,
+    description: description ?? clubDetails.description,
+    images: image ?? defaultShareImage,
+  };
+}
+
+/**
+ * Metadata for the whole site, set in the root layout. Icons and the web manifest come from the files in
+ * src/app (favicon.ico, icon1.png, icon2.png, apple-icon.png, manifest.ts).
+ */
+export const siteMetadata: Metadata = {
+  // Turns relative URLs, such as sharing images, into full addresses on the live site.
+  metadataBase: new URL(clubDetails.website),
+  title: { default: siteTitle, template: titleTemplate },
+  description: clubDetails.description,
+  openGraph: { ...sharedFields(siteTitle), type: 'website' },
+};
 
 type PageMetadataOptions = {
   title: string;
@@ -20,15 +41,11 @@ type PageMetadataOptions = {
 };
 
 /**
- * Title, description and sharing (Open Graph) tags for one page. A page's openGraph replaces the root layout's
- * entirely, so this always fills in every field.
+ * Title, description and sharing tags for one page. A page's openGraph replaces the root layout's entirely, so
+ * this always fills in every field.
  */
 export function pageMetadata({ title, description, image, article }: PageMetadataOptions): Metadata {
-  const shared = {
-    title: titleTemplate.replace('%s', title),
-    description: description ?? clubDetails.description,
-    images: image ?? defaultShareImage,
-  };
+  const shared = sharedFields(titleTemplate.replace('%s', title), description, image);
   return {
     title,
     description: shared.description,

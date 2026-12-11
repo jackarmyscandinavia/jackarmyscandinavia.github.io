@@ -5,8 +5,7 @@ import cn from 'classnames';
 import Analytics from '@/components/Analytics';
 import Footer from '@/components/Footer';
 import SiteHeader from '@/components/SiteHeader';
-import { clubDetails } from '@/lib/clubDetails';
-import { defaultShareImage, siteTitle, titleTemplate } from '@/lib/metadata';
+import { siteMetadata } from '@/lib/metadata';
 
 import '@/styles/global.scss';
 import style from './layout.module.scss';
@@ -16,27 +15,7 @@ import style from './layout.module.scss';
 const headingFont = Oswald({ subsets: ['latin'], variable: '--font-heading' });
 const bodyFont = Source_Sans_3({ subsets: ['latin'] });
 
-export const metadata: Metadata = {
-  // Turns relative URLs, such as sharing images, into full addresses on the live site.
-  metadataBase: new URL('https://swanseacity.no'),
-  title: { default: siteTitle, template: titleTemplate },
-  description: clubDetails.description,
-  openGraph: {
-    title: siteTitle,
-    description: clubDetails.description,
-    images: defaultShareImage,
-    type: 'website',
-  },
-  icons: {
-    icon: [
-      { url: '/favicon/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
-      { url: '/favicon/favicon-16x16.png', sizes: '16x16', type: 'image/png' },
-    ],
-    shortcut: '/favicon/favicon.ico',
-    apple: { url: '/favicon/apple-touch-icon.png', sizes: '180x180' },
-  },
-  manifest: '/favicon/site.webmanifest',
-};
+export const metadata: Metadata = siteMetadata;
 
 export const viewport: Viewport = {
   themeColor: '#000000',

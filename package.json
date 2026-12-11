@@ -11,31 +11,23 @@
   },
   "dependencies": {
     "classnames": "^2.5.1",
-    "date-fns": "^4.4.0",
     "next": "^16.5.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
-    "@eslint/js": "^9.39.5",
-    "@next/eslint-plugin-next": "^16.5.1",
     "@types/node": "^24.19.5",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
-    "autoprefixer": "^10.7.1",
     "eslint": "^9.39.5",
-    "eslint-plugin-react": "^7.37.5",
-    "eslint-plugin-react-hooks": "^7.1.1",
-    "globals": "^17.15.0",
+    "eslint-config-next": "^16.5.1",
     "gray-matter": "^4.0.3",
     "hast-util-sanitize": "^5.0.2",
-    "postcss": "^8.5.34",
     "prettier": "^3.10.2",
     "remark": "^15.0.1",
     "remark-html": "^16.0.1",
     "sass": "^1.109.0",
-    "typescript": "~6.0.3",
-    "typescript-eslint": "^8.75.0"
+    "typescript": "~6.0.3"
   },
   "engines": {
     "node": ">=20.9.0"
