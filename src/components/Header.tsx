@@ -33,8 +33,8 @@ export default function Header({ className, isMenuOpen, menuId, menuButtonRef, o
               // The club's name is written right beside it, in the same link.
               alt=""
               fill={true}
-              // The box is 8rem (5rem on phones), less 0.5rem padding on each side.
-              sizes="(min-width: 40rem) 7rem, 4rem"
+              // The box is 5.5rem (3.5rem on phones), less its padding on each side.
+              sizes="(min-width: 40rem) 4.5rem, 2.75rem"
               // At the top of every page: don't wait for the browser to work out that it is in view.
               loading="eager"
             />
