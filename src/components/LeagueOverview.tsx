@@ -34,7 +34,7 @@ function ChatBox() {
   return (
     <section className={style.next}>
       <h2 className={style.label}>Kampchat</h2>
-      <p className={style.teams}>Snakk Swansea med oss</p>
+      <p className={style.teams}>Diskuter Swansea med oss</p>
       <DiscordButton className={style.chat} />
     </section>
   );
@@ -69,8 +69,9 @@ export default async function LeagueOverview({ className }: { className?: string
         <section>
           <h2 className={style.label}>{data.competition}</h2>
           <LeagueTable rows={data.table} caption={`Tabellen i ${data.competition}`} />
-          <p className={style.source}>
-            Kampdata fra <a href="https://www.football-data.org/">football-data.org</a>
+          {/* The exact wording football-data.org's terms ask for (7.1). */}
+          <p className={style.source} lang="en">
+            Football data provided by the <a href="https://www.football-data.org/">Football-Data.org API</a>
           </p>
         </section>
       )}
