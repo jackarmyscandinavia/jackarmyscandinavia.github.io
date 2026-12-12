@@ -13,11 +13,21 @@ type SocialButtonProps = {
   small?: boolean;
 };
 
-export function DiscordButton({ className, label = 'Bli med på Discord', small }: SocialButtonProps) {
+type DiscordButtonProps = SocialButtonProps & {
+  /** An invite to a particular channel, instead of the server's general one. */
+  href?: string;
+};
+
+export function DiscordButton({
+  className,
+  label = 'Bli med på Discord',
+  small,
+  href = clubDetails.discordLink,
+}: DiscordButtonProps) {
   return (
     <a
       className={cn(className, 'button', style.button, style.discord, small && style.small)}
-      href={clubDetails.discordLink}
+      href={href}
       target="_blank"
       rel="noopener noreferrer"
     >

@@ -13,6 +13,8 @@ export type ClubDetails = {
   phone: string;
   /** A Discord invite that never expires. swanseacity.no/discord leads here. */
   discordLink: string;
+  /** A Discord invite that never expires, straight to the match chat channel. */
+  matchChatLink: string;
   /** The club's Facebook page. swanseacity.no/facebook leads here. */
   facebookLink: string;
   joinLink: string;

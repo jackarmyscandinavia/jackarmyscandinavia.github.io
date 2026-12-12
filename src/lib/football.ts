@@ -19,12 +19,17 @@ const ZONES: { zone: Zone; from: number; to: number }[] = [
   { zone: 'relegation', from: 22, to: 24 },
 ];
 
+/** How many results to show as recent form. */
+const FORM_LENGTH = 5;
+
 /** Seconds between updates. The free plan allows 10 requests a minute; each update makes two. */
 const REVALIDATE = 15 * 60;
 /** A match that started longer ago than this is over, even if the delayed data does not say so yet. */
 const MATCH_DURATION = 2.5 * 60 * 60 * 1000;
 
 type ApiTeam = { id: number | null; name: string | null; shortName: string | null };
+
+type ApiScore = { home: number | null; away: number | null };
 
 type ApiMatch = {
   utcDate: string;
@@ -33,7 +38,7 @@ type ApiMatch = {
   competition: { code: string };
   homeTeam: ApiTeam;
   awayTeam: ApiTeam;
-  score: { fullTime: { home: number | null; away: number | null } };
+  score: { fullTime: ApiScore; halfTime?: ApiScore };
 };
 
 type ApiStandings = {
@@ -63,7 +68,12 @@ export type Match = {
 
 export type NextMatch = Match & { timeConfirmed: boolean; started: boolean };
 
-export type Result = Match & { homeGoals: number; awayGoals: number; outcome: 'win' | 'draw' | 'loss' };
+export type Result = Match & {
+  /** Home goals first, e.g. "1–2". */
+  score: string;
+  halfTimeScore?: string;
+  outcome: 'win' | 'draw' | 'loss';
+};
 
 export type TableRow = {
   position: number;
@@ -81,7 +91,8 @@ export type TableRow = {
 export type LeagueData = {
   competition: string;
   nextMatch?: NextMatch;
-  lastResult?: Result;
+  /** The last few results, oldest first. */
+  form: Result[];
   table: TableRow[];
 };
 
@@ -131,19 +142,21 @@ function findNextMatch(matches: ApiMatch[], teamId: number, now: number): NextMa
   };
 }
 
-function findLastResult(matches: ApiMatch[], teamId: number): Result | undefined {
-  const match = matches.findLast(({ status }) => status === 'FINISHED');
-  if (!match) return undefined;
-  const { home, away } = match.score.fullTime;
-  if (home === null || away === null) return undefined;
-  const result = toMatch(match, teamId);
-  const margin = result.isHome ? home - away : away - home;
-  return {
-    ...result,
-    homeGoals: home,
-    awayGoals: away,
-    outcome: margin > 0 ? 'win' : margin < 0 ? 'loss' : 'draw',
-  };
+/** All finished matches, oldest first. */
+function getResults(matches: ApiMatch[], teamId: number): Result[] {
+  return matches.flatMap((match) => {
+    const { fullTime, halfTime } = match.score;
+    if (match.status !== 'FINISHED' || fullTime.home === null || fullTime.away === null) return [];
+    const result = toMatch(match, teamId);
+    const margin = result.isHome ? fullTime.home - fullTime.away : fullTime.away - fullTime.home;
+    return {
+      ...result,
+      score: `${fullTime.home}–${fullTime.away}`,
+      halfTimeScore:
+        halfTime && halfTime.home !== null && halfTime.away !== null ? `${halfTime.home}–${halfTime.away}` : undefined,
+      outcome: margin > 0 ? 'win' : margin < 0 ? 'loss' : 'draw',
+    };
+  });
 }
 
 /** Null without an API token, or when the data can't be fetched: the rest of the page works without it. */
@@ -165,7 +178,7 @@ export async function getLeagueData(): Promise<LeagueData | null> {
     return {
       competition: competition.name,
       nextMatch: findNextMatch(matches, teamId, Date.now()),
-      lastResult: findLastResult(matches, teamId),
+      form: getResults(matches, teamId).slice(-FORM_LENGTH),
       table: table.map((row) => ({
         position: row.position,
         zone: ZONES.find(({ from, to }) => row.position >= from && row.position <= to)?.zone,
