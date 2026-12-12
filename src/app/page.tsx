@@ -21,7 +21,7 @@ export default async function HomePage() {
       <h1 className="visually-hidden">{clubDetails.name}</h1>
       <LeagueOverview />
       <div className={style.newsHeader}>
-        <h2>Nyheter</h2>
+        <h2>Aktuelt</h2>
         <FacebookButton small />
       </div>
       {posts.map((post, index) => (
