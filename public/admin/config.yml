@@ -168,6 +168,10 @@ singletons:
         label: Discord-invitasjon
         hint: En invitasjonslenke som aldri utløper, f.eks. https://discord.gg/xfhabn5. swanseacity.no/discord leder hit.
         widget: string
+      - name: matchChatLink
+        label: Discord-invitasjon til kampchatten
+        hint: En invitasjonslenke som aldri utløper, rett til kanalen for kampchat. Brukes på knappen ved neste kamp.
+        widget: string
       - name: facebookLink
         label: Facebookside
         hint: Full adresse til klubbens Facebookside. swanseacity.no/facebook leder hit.
