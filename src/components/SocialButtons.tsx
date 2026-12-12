@@ -6,38 +6,54 @@ import { clubDetails } from '@/lib/clubDetails';
 
 import style from './SocialButtons.module.scss';
 
+type SocialButtonProps = {
+  className?: string;
+  label?: string;
+  /** A smaller button, for under a post or beside a heading. */
+  small?: boolean;
+};
+
+export function DiscordButton({ className, label = 'Bli med på Discord', small }: SocialButtonProps) {
+  return (
+    <a
+      className={cn(className, 'button', style.button, style.discord, small && style.small)}
+      href={clubDetails.discordLink}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <DiscordIcon className={style.icon} />
+      {label}
+      <span className="visually-hidden"> (åpnes i nytt vindu)</span>
+    </a>
+  );
+}
+
+export function FacebookButton({ className, label = 'Følg oss på Facebook', small }: SocialButtonProps) {
+  return (
+    <a
+      className={cn(className, 'button', style.button, style.facebook, small && style.small)}
+      href={clubDetails.facebookLink}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <FacebookIcon className={style.icon} />
+      {label}
+      <span className="visually-hidden"> (åpnes i nytt vindu)</span>
+    </a>
+  );
+}
+
 type SocialButtonsProps = {
   className?: string;
-  /** Smaller buttons, for under a post or in the front page banner. */
   small?: boolean;
-  /** Just the service's name, where the text beside the buttons already says what they are for. */
-  short?: boolean;
 };
 
 /** Buttons to the club's Discord server and Facebook page, in their own colours so they are known at a glance. */
-export default function SocialButtons({ className, small, short }: SocialButtonsProps) {
+export default function SocialButtons({ className, small }: SocialButtonsProps) {
   return (
-    <div className={cn(className, style.buttons, small && style.small)}>
-      <a
-        className={cn('button', style.button, style.discord)}
-        href={clubDetails.discordLink}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        <DiscordIcon className={style.icon} />
-        {short ? 'Discord' : 'Bli med på Discord'}
-        <span className="visually-hidden"> (åpnes i nytt vindu)</span>
-      </a>
-      <a
-        className={cn('button', style.button, style.facebook)}
-        href={clubDetails.facebookLink}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        <FacebookIcon className={style.icon} />
-        {short ? 'Facebook' : 'Følg oss på Facebook'}
-        <span className="visually-hidden"> (åpnes i nytt vindu)</span>
-      </a>
+    <div className={cn(className, style.buttons)}>
+      <DiscordButton small={small} />
+      <FacebookButton small={small} />
     </div>
   );
 }

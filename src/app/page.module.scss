@@ -5,3 +5,18 @@
     margin-bottom: 2rem;
   }
 }
+
+.newsHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 0.125rem solid black;
+
+  h2 {
+    margin: 0;
+  }
+}

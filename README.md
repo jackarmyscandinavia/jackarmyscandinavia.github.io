@@ -14,6 +14,10 @@ Feltene i CMS-et er satt opp i `public/admin/config.yml`. Legger man til eller e
 
 Tekstene på sidene «Om oss», «Medlemskap», «Vedtekter» og «Betingelser for medlemskap» ligger som Markdown-filer i `data/pages/`, og kan redigeres i CMS-et. Øverst i hver fil står sidetittel, beskrivelse og bildet som vises ved siden av teksten. Klubbens kontaktopplysninger ligger i `data/clubdetails.json`. I tekstsidene kan de settes inn med f.eks. `{{email}}` eller `{{address.city}}`.
 
+## Kamper og tabell
+
+Neste kamp, siste resultat og tabellen på forsiden hentes fra [football-data.org](https://www.football-data.org/) og oppdateres omtrent hvert kvarter. Det krever en gratis API-nøkkel i miljøvariabelen `FOOTBALL_DATA_TOKEN`: i Vercel for den publiserte siden, og i `.env.local` lokalt. Uten nøkkel vises bare en boks med lenke til kampchatten på Discord. Gratisversjonen dekker bare seriekamper, ikke cupene, og resultatene kan være forsinket.
+
 ## Bygging og testing
 
 Dersom du vil kjøre denne lokalt, trenger du npm installert (https://nodejs.org/). Deretter må du kjøre kommandoen `npm install` i prosjektmappen for at alle avhengigheter skal bli installert. Så kan man starte en lokal server med `npm run dev` og åpne [http://localhost:3000](http://localhost:3000) for å kikke på siden.
