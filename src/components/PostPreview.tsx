@@ -31,9 +31,9 @@ export default function PostPreview({ className, post, preload = false }: PostPr
           preload={preload}
         />
       </Link>
-      <h2 className={style.title}>
+      <h3 className={style.title}>
         <Link href={href}>{title}</Link>
-      </h2>
+      </h3>
       <span className={style.meta}>
         {formatDate(date)}, {author.name}
       </span>

@@ -1,0 +1,85 @@
+@use '@/styles/abstracts/_constants' as constants;
+
+.overview {
+  display: grid;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+
+  @media screen and (min-width: constants.$mobileMaxWidth) {
+    grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+    align-items: start;
+  }
+}
+
+.matches {
+  display: grid;
+}
+
+.label {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+}
+
+.next {
+  padding: 1rem 1.25rem 1.25rem;
+  color: white;
+  background-color: black;
+}
+
+.last {
+  padding: 1rem 1.25rem;
+  background-color: #f8f8f8;
+}
+
+.teams,
+.result,
+.when {
+  margin: 0;
+}
+
+.teams {
+  font-family: var(--font-heading), sans-serif;
+  font-size: 1.75rem;
+  line-height: 1.25;
+}
+
+.result {
+  font-size: 1.25rem;
+  line-height: 1.4;
+}
+
+.when {
+  margin-top: 0.25rem;
+  font-size: 1rem;
+}
+
+.chat {
+  margin-top: 1rem;
+}
+
+.outcome {
+  margin-right: 0.5rem;
+  font-weight: 700;
+}
+
+.win {
+  color: #17692f;
+}
+
+.draw {
+  color: #444444;
+}
+
+.loss {
+  color: #a61b1b;
+}
+
+.source {
+  margin: 0.5rem 0 0;
+  font-size: 0.875rem;
+  color: #444444;
+
+  a {
+    color: inherit;
+  }
+}

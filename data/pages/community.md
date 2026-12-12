@@ -1,7 +1,7 @@
 ---
 title: 'Fellesskap'
 heading: 'Bli med i fellesskapet'
-description: 'Snakk Swansea med andre skandinaviske Jacks: kampchat på Discord under hver kamp, og nyheter på Facebook.'
+description: 'Diskuter Swansea med andre skandinaviske Jacks: kampchat på Discord under hver kamp, og nyheter på Facebook.'
 ---
 
 Mesteparten av praten i Jack Army Scandinavia skjer på Discord og Facebook. Begge deler er åpne for alle Swanseasupportere i Skandinavia, enten du er medlem eller ikke.
